@@ -18,7 +18,7 @@ if(host&&canvas){
   const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,6.3,17.4);camera.lookAt(0,2.1,0);
   const stage=createStage(THREE,scene),robot=createRobot(THREE,scene),stations=createStations(THREE,scene,camera,host,stage.stations),effects=createEffects(THREE,scene,stage.deck,camera);
   const timeline=createTimeline({robot,stage,effects,reduced});
-  const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster();let last=0,elapsed=0,done=reduced,rendering=true,frames=0,slow=0;
+  const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster();let last=0,elapsed=0,done=reduced,rendering=true,sampleFrames=0,sampleStart=performance.now(),slow=0;
   const params=new URLSearchParams(location.search),freeze=params.has('t')&&Number.isFinite(Number(params.get('t'))),freezeAt=Math.max(0,Math.min(7,Number(params.get('t'))||0));
   const resize=()=>{const w=host.clientWidth,h=host.clientHeight;const phone=w<600;camera.aspect=w/Math.max(1,h);camera.fov=phone?42:34;camera.position.z=phone?23:17.4;camera.position.y=phone?7.5:6.3;camera.lookAt(0,2.1,0);camera.updateProjectionMatrix();renderer.setPixelRatio(quality.pixelRatio);renderer.setSize(w,h,false);stations.layout();};
   function finish(){done=true;host.classList.add('ready','stations-revealed','name-revealed');document.getElementById('skipRobotIntro').hidden=true;document.getElementById('replayRobotIntro').hidden=!!reduced;try{sessionStorage.setItem('robotIntroPlayed','1');}catch(e){}}
@@ -45,8 +45,8 @@ if(host&&canvas){
    if(!reduced&&!freeze&&!done){if(timeline.update(dt))finish();}
    else if(freeze)timeline.seek(freezeAt);
    if(!freeze&&!done&&timeline.time>=6)host.classList.add('stations-revealed');if(!freeze&&!done&&timeline.time>=6.65)host.classList.add('name-revealed');
-   robot.update(dt,pointer,done,stations.active,!reduced&&!freeze);stations.update();effects.update(dt,elapsed,done);renderer.render(scene,camera);
-   frames++;if(frames%90===0){const fps=90/(Math.max(.001,dt)*90);if(fps<29)slow++;else slow=0;if(slow>=2){if(quality.shadows){quality.shadows=false;renderer.shadowMap.enabled=false;}else if(quality.particles>10){quality.particles=Math.max(10,Math.floor(quality.particles*.65));effects.setCount(quality.particles);}else if(quality.pixelRatio>.75){quality.pixelRatio=Math.max(.75,quality.pixelRatio*.85);renderer.setPixelRatio(quality.pixelRatio);}slow=0;}}
+   if(!freeze)robot.update(dt,pointer,done,stations.active,!reduced);stations.update();if(!freeze)effects.update(dt,elapsed,done);if(done&&!freeze&&!reduced){camera.position.x+=(pointer.x*.22-camera.position.x)*Math.min(1,dt*.8);camera.position.y+=((innerWidth<600?7.5:6.3)+pointer.y*.12-camera.position.y)*Math.min(1,dt*.8);camera.lookAt(0,2.1,0);}renderer.render(scene,camera);
+   sampleFrames++;if(sampleFrames>=90){const fps=sampleFrames*1000/Math.max(1,now-sampleStart);sampleFrames=0;sampleStart=now;if(fps<30)slow++;else slow=0;if(slow>=2){if(quality.shadows){quality.shadows=false;renderer.shadowMap.enabled=false;}else if(quality.particles>10){quality.particles=Math.max(10,Math.floor(quality.particles*.65));effects.setCount(quality.particles);}else if(quality.pixelRatio>.75){quality.pixelRatio=Math.max(.75,quality.pixelRatio*.85);renderer.setPixelRatio(quality.pixelRatio);}slow=0;}}
   }
   animate(0);
  }
