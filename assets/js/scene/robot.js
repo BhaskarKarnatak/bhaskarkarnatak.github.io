@@ -56,7 +56,7 @@ export function createRobot(T,scene){
   const cosine=Math.max(-1,Math.min(1,(reach*reach-upperLength*upperLength-lowerLength*lowerLength)/(2*upperLength*lowerLength)));
   const kneeAngle=Math.acos(cosine),hipAngle=-Math.atan2(lowerLength*Math.sin(kneeAngle),upperLength+lowerLength*Math.cos(kneeAngle));
   legs.forEach(l=>{l.hip.rotation.z=hipAngle;l.knee.rotation.z=kneeAngle;l.ankle.rotation.z=-hipAngle-kneeAngle;});
-  arms.forEach((a,i)=>{if(i===1){a.shoulder.rotation.z=.05*v;a.upper.rotation.z=-.04*v;a.fore.rotation.z=-.06*v;}else{a.shoulder.rotation.z=-.22*v;a.upper.rotation.z=.52*v;a.fore.rotation.z=-.9*v;}});
+  arms.forEach((a,i)=>{if(i===1){a.shoulder.rotation.z=.05*v;a.upper.rotation.z=-.04*v;a.fore.rotation.z=-.06*v;a.palm.position.y=-.7+.2*v;}else{a.shoulder.rotation.z=-.22*v;a.upper.rotation.z=.52*v;a.fore.rotation.z=-.9*v;}});
   body.rotation.x=0;body.position.y=-v*.42;
  }
  function update(dt,pointer,landed,section,allowIdle=true){
