@@ -1,0 +1,34 @@
+export function createStage(T,scene){
+ const hemi=new T.HemisphereLight('#d5e4e6','#06161e',1.55);scene.add(hemi);
+ const key=new T.DirectionalLight('#dce8e8',3.1);key.position.set(-7,11,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-12;key.shadow.camera.right=12;key.shadow.camera.top=12;key.shadow.camera.bottom=-12;scene.add(key);
+ const rim=new T.PointLight('#4bcbd2',95,23);rim.position.set(0,5,-6);scene.add(rim);const warm=new T.PointLight('#ff9b57',28,12);warm.position.set(0,1,3);scene.add(warm);
+ const floor=new T.Mesh(new T.PlaneGeometry(200,200),new T.MeshStandardMaterial({color:'#071a21',metalness:.5,roughness:.36}));floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=true;scene.add(floor);
+ const metal=new T.MeshStandardMaterial({color:'#162e37',metalness:.85,roughness:.3}),lightMetal=new T.MeshStandardMaterial({color:'#d8e3e3',metalness:.76,roughness:.24}),blue=new T.MeshStandardMaterial({color:'#174d69',metalness:.72,roughness:.27}),orange=new T.MeshStandardMaterial({color:'#ff9d62',emissive:'#ff783e',emissiveIntensity:1.9,metalness:.35,roughness:.25});
+ const deck=new T.Group();scene.add(deck);
+ function hex(r,y,h,mat){const m=new T.Mesh(new T.CylinderGeometry(r,r,h,6),mat);m.rotation.y=Math.PI/6;m.position.y=y;m.castShadow=true;m.receiveShadow=true;deck.add(m);return m;}
+ hex(4.55,.04,.42,metal);hex(3.98,.29,.13,lightMetal);hex(3.83,.39,.1,metal);
+ const inset=new T.Mesh(new T.CylinderGeometry(3.72,3.72,.025,6),new T.MeshStandardMaterial({color:'#0d222b',metalness:.45,roughness:.48}));inset.position.y=.46;inset.rotation.y=Math.PI/6;deck.add(inset);
+ const seam=new T.Mesh(new T.TorusGeometry(2.72,.025,8,96),orange);seam.rotation.x=Math.PI/2;seam.position.y=.49;deck.add(seam);
+ for(let i=0;i<6;i++){const a=i*Math.PI/3;const panel=new T.Mesh(new T.BoxGeometry(1.9,.035,.82),new T.MeshStandardMaterial({color:i%2?'#24434b':'#1a323b',metalness:.78,roughness:.34}));panel.position.set(Math.cos(a)*1.98,.5,Math.sin(a)*1.98);panel.rotation.y=-a;panel.castShadow=true;deck.add(panel);
+  const vent=new T.Mesh(new T.BoxGeometry(.66,.018,.045),blue);vent.position.set(Math.cos(a)*2.12,.53,Math.sin(a)*2.12);vent.rotation.y=-a;deck.add(vent);
+  for(let j of [-1,1]){const bracket=new T.Mesh(new T.BoxGeometry(.12,.045,.5),orange);bracket.position.set(Math.cos(a)*3.15,.53,Math.sin(a)*3.15+j*.29);bracket.rotation.y=-a;deck.add(bracket);}
+ }
+ const positions=[[-5.8,0,3.8],[-6.3,0,-.2],[-4.35,0,-4.5],[4.35,0,-4.5],[6.3,0,-.2],[5.8,0,3.8]];
+ const names=['certification','education','projects','skills','experience','contact'],stations=[];
+ const mat=(color,metalness=.6,roughness=.28)=>new T.MeshStandardMaterial({color,metalness,roughness});
+ const add=(g,geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o;};
+ positions.forEach((p,i)=>{const g=new T.Group();g.position.set(...p);scene.add(g);
+  add(g,new T.CylinderGeometry(.82,.92,.42,6),metal,0,.22,0);add(g,new T.CylinderGeometry(.73,.78,.12,6),lightMetal,0,.49,0);
+  const ring=add(g,new T.TorusGeometry(.61,.034,8,48),orange,0,.58,0);ring.rotation.x=Math.PI/2;
+  const obj=new T.Group();obj.position.y=1.24;g.add(obj);
+  if(i===0){add(obj,new T.CylinderGeometry(.48,.48,.16,6),lightMetal,0,0,0);add(obj,new T.CylinderGeometry(.3,.3,.08,6),orange,0,.13,0);add(obj,new T.CylinderGeometry(.18,.18,.035,6),blue,0,.19,0);}
+  else if(i===1){add(obj,new T.BoxGeometry(.68,.48,.48),lightMetal,0,.18,0);const roof=add(obj,new T.ConeGeometry(.55,.38,4),orange,0,.61,0);roof.rotation.y=Math.PI/4;}
+  else if(i===2){[-.23,0,.23].forEach((x,k)=>add(obj,new T.BoxGeometry(.32,.32,.32),[lightMetal,blue,orange][k],x,.12,0));add(obj,new T.BoxGeometry(.32,.32,.32),lightMetal,0,.44,0);}
+  else if(i===3){[.26,.42,.58].forEach((r,k)=>{const rr=add(obj,new T.TorusGeometry(r,.035,8,48),k===1?orange:lightMetal,0,.12+k*.09,0);rr.rotation.x=Math.PI/2;});add(obj,new T.SphereGeometry(.12,16,12),orange,0,.45,0);}
+  else if(i===4){[.12,.23,.34].forEach((y,k)=>add(obj,new T.CylinderGeometry(.42-k*.06,.42-k*.06,.13,32),k===1?blue:lightMetal,0,y,0));add(obj,new T.SphereGeometry(.16,18,14),orange,0,.52,0);}
+  else {const mast=add(obj,new T.CylinderGeometry(.035,.06,.8,12),lightMetal,0,.38,0);mast.rotation.z=-.25;const dish=add(obj,new T.SphereGeometry(.36,24,16,0,Math.PI*2,0,Math.PI*.55),lightMetal,0,.85,.08);dish.rotation.x=Math.PI*.82;dish.rotation.z=-.45;add(obj,new T.TorusGeometry(.35,.025,8,32),orange,0,.85,.08).rotation.x=Math.PI*.82;}
+  stations.push({name:names[i],group:g,object:obj,position:new T.Vector3(p[0],p[1]+1.24,p[2]),ring});
+ });
+ const strips=positions.map(p=>{const g=new T.Mesh(new T.BoxGeometry(.035,.02,2.5),orange);g.position.set(p[0]*.58,.02,p[2]*.58);g.rotation.y=Math.atan2(p[0],p[2]);scene.add(g);return g;});
+ return {deck,lights:[rim,warm],stations,key};
+}

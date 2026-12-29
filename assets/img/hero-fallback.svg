@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img">
+<defs><radialGradient id="bg"><stop stop-color="#14545a"/><stop offset="1" stop-color="#04141b"/></radialGradient><linearGradient id="armor"><stop stop-color="#fff"/><stop offset="1" stop-color="#9fb4b8"/></linearGradient></defs>
+<rect width="1600" height="900" fill="url(#bg)"/><path d="M0 680L1600 680 1600 900 0 900Z" fill="#071a21"/><g stroke="#ff9d62" stroke-width="4" fill="none" opacity=".8"><path d="M250 710L800 825 1350 710M800 640V825"/></g>
+<g transform="translate(800 440)" stroke="#183e4a" stroke-width="8" stroke-linejoin="round">
+<path d="M-120 -70L-380 -230 -470 -190 -250 -30M120 -70L380 -230 470 -190 250 -30" fill="#1e6680"/><path d="M-95 -160L-130 -270 -75 -340 75 -340 130 -270 95 -160Z" fill="url(#armor)"/><path d="M-80 -140L0 -190 80 -140 95 -35 0 10 -95 -35Z" fill="url(#armor)"/><path d="M-28 -125L0 -150 28 -125 20 -75 0 -60 -20 -75Z" fill="#54cce2"/><path d="M-75 15L-135 135 -110 250 -40 250 -30 130 0 70 30 130 40 250 110 250 135 135 75 15Z" fill="#1d5a75"/><path d="M-190 -150L-260 -40 -225 30 -175 10 -135 -90M190 -150L260 -40 225 30 175 10 135 -90" fill="url(#armor)"/><path d="M-220 20L-280 65M220 20L280 65" stroke="#ff9d62" stroke-width="16"/></g>
+<g fill="#172e37" stroke="#d8e3e3" stroke-width="5"><path d="M260 710L350 660 440 710 440 790 350 840 260 790Z"/><path d="M1160 710L1250 660 1340 710 1340 790 1250 840 1160 790Z"/></g>
+</svg>

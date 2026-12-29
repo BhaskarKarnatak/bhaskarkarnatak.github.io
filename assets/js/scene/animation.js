@@ -1,0 +1,5 @@
+export function createTimeline({robot,stage,effects,reduced}){
+ let time=0;const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,clamp=x=>Math.max(0,Math.min(1,x));
+ function apply(t){const descend=clamp((t-1.2)/2);robot.root.position.y=t<1.2?7.5*(1-t/1.2):7.5*(1-ease(descend));const impact=clamp((t-3.15)/.35),rise=clamp((t-4.3)/1.7);const crouch=t<3.15?0:t<4.3?1:t<6?1-ease(rise):0;robot.poseCrouch(crouch);robot.head.rotation.x=t<4.3?-.35*(t>3.2?1:0):-.35*(1-ease(clamp((t-4.3)/.65)));robot.visor.material.emissiveIntensity=t<5?0.35:2.2;robot.wings.forEach((w,i)=>{const s=i?1:-1;w.rotation.z=s*(t<3.2?.8:t<6?.8*(1-ease(clamp((t-4.2)/1.8))):.08);});effects.setImpact(impact,t);}
+ return {update(dt){time=Math.min(7,time+dt);apply(time);return time>=7;},seek(t){time=t;apply(t);},skip(){time=7;apply(7);robot.root.position.y=0;robot.poseCrouch(0);},replay(){time=0;robot.root.position.y=7.5;apply(0);}};
+}

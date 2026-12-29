@@ -1,0 +1,51 @@
+import * as THREE from 'three';
+import { createStage } from './stage.js';
+import { createRobot } from './robot.js';
+import { createStations } from './stations.js';
+import { createTimeline } from './animation.js';
+import { createEffects } from './effects.js';
+
+const host=document.getElementById('robotScene'),canvas=document.getElementById('robotCanvas');
+if(host&&canvas){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let renderer;
+ function fallback(){canvas.hidden=true;const img=document.createElement('img');img.className='scene-fallback';img.src='assets/img/hero-fallback.svg';img.alt='Armoured winged robot standing on a futuristic platform';host.append(img);host.classList.add('loaded','ready');document.getElementById('sceneLoading')?.remove();document.getElementById('skipRobotIntro')?.remove();document.getElementById('replayRobotIntro')?.remove();}
+ try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});}catch(e){fallback();}
+ if(renderer){
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.88;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  let quality={shadows:true,particles:44,pixelRatio:Math.min(devicePixelRatio||1,innerWidth<700?1.5:2)};
+  const scene=new THREE.Scene();scene.background=new THREE.Color('#04141b');scene.fog=new THREE.FogExp2('#04141b',.025);
+  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,6.3,17.4);camera.lookAt(0,2.1,0);
+  const stage=createStage(THREE,scene),robot=createRobot(THREE,scene),stations=createStations(THREE,scene,camera,host,stage.stations),effects=createEffects(THREE,scene,stage.deck);
+  const timeline=createTimeline({robot,stage,effects,reduced});
+  const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster();let last=0,elapsed=0,done=reduced,rendering=true,frames=0,slow=0;
+  const params=new URLSearchParams(location.search),freeze=params.has('t')&&Number.isFinite(Number(params.get('t'))),freezeAt=Math.max(0,Math.min(7,Number(params.get('t'))||0));
+  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;camera.aspect=w/Math.max(1,h);camera.position.z=innerWidth<700?20.8:17.4;camera.position.y=innerWidth<700?7.1:6.3;camera.updateProjectionMatrix();renderer.setPixelRatio(quality.pixelRatio);renderer.setSize(w,h,false);stations.layout();};
+  function finish(){done=true;host.classList.add('ready');document.getElementById('skipRobotIntro').hidden=true;document.getElementById('replayRobotIntro').hidden=false;try{sessionStorage.setItem('robotIntroPlayed','1');}catch(e){}}
+  function skip(){timeline.skip();finish();}
+  document.getElementById('skipRobotIntro')?.addEventListener('click',skip);
+  document.getElementById('replayRobotIntro')?.addEventListener('click',()=>{done=false;timeline.replay();host.classList.remove('ready');document.getElementById('skipRobotIntro').hidden=false;document.getElementById('replayRobotIntro').hidden=true;});
+  window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!done)skip();else stations.close();}});
+  window.addEventListener('scroll',()=>{if(!done)skip();},{passive:true,once:true});
+  window.addEventListener('pointerdown',e=>{if(!done&&!e.target.closest('.robot-actions'))skip();},{passive:true});
+  host.addEventListener('pointermove',e=>{const r=host.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));raycaster.setFromCamera(pointer,camera);stations.hitTest(raycaster);});
+  host.addEventListener('click',e=>{if(e.target===canvas&&!stations.hitTest(raycaster))stations.close();});
+  canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();});
+  window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{rendering=!document.hidden;});
+  const observer=new IntersectionObserver(es=>{rendering=es[0].isIntersecting&&!document.hidden;});observer.observe(host);
+  let played=false;try{played=sessionStorage.getItem('robotIntroPlayed')==='1';}catch(e){}
+  if(reduced||played)timeline.skip();
+  else if(freeze)timeline.seek(freezeAt);
+  resize();
+  const forcedOpen=params.get('open');if(forcedOpen)stations.open(forcedOpen);
+  if(reduced||played){finish();}else if(!freeze){document.getElementById('skipRobotIntro').hidden=false;}
+  host.classList.add('loaded');
+  function animate(now){requestAnimationFrame(animate);if(!rendering)return;const dt=Math.min((now-(last||now))/1000,.04);last=now;elapsed+=dt;
+   if(!reduced&&!played&&!freeze&&!done){if(timeline.update(dt))finish();}
+   else if(freeze)timeline.seek(freezeAt);
+   robot.update(dt,pointer,done);stations.update();effects.update(dt,elapsed,done);renderer.render(scene,camera);
+   frames++;if(frames%90===0){const fps=90/(Math.max(.001,dt)*90);if(fps<29)slow++;else slow=0;if(slow>=2){if(quality.shadows){quality.shadows=false;renderer.shadowMap.enabled=false;}else if(quality.particles>10){quality.particles=Math.max(10,Math.floor(quality.particles*.65));effects.setCount(quality.particles);}else if(quality.pixelRatio>.75){quality.pixelRatio=Math.max(.75,quality.pixelRatio*.85);renderer.setPixelRatio(quality.pixelRatio);}slow=0;}}
+  }
+  animate(0);
+ }
+}
