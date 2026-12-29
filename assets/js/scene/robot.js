@@ -52,8 +52,11 @@ export function createRobot(T,scene){
  const clamp=v=>Math.max(0,Math.min(1,v)),lerp=(a,b,k)=>a+(b-a)*Math.min(1,k);
  let idleClock=0,nextMove=9,lastMove=-1,move=-1,moveAge=0;
  function poseCrouch(v){
-  const reach=1.34-.42*v,phi=Math.acos(Math.max(-1,Math.min(1,reach/1.34)));legs.forEach(l=>{l.hip.rotation.z=-phi;l.knee.rotation.z=phi*2;l.ankle.rotation.z=-phi;});
-  arms.forEach((a,i)=>{const s=i?1:-1;a.shoulder.rotation.z=s*(.12+v*.25);a.upper.rotation.z=-s*v*.65;a.fore.rotation.z=-v*.7;});
+  const upperLength=.72,lowerLength=.62,reach=upperLength+lowerLength-.42*v;
+  const cosine=Math.max(-1,Math.min(1,(reach*reach-upperLength*upperLength-lowerLength*lowerLength)/(2*upperLength*lowerLength)));
+  const kneeAngle=Math.acos(cosine),hipAngle=-Math.atan2(lowerLength*Math.sin(kneeAngle),upperLength+lowerLength*Math.cos(kneeAngle));
+  legs.forEach(l=>{l.hip.rotation.z=hipAngle;l.knee.rotation.z=kneeAngle;l.ankle.rotation.z=-hipAngle-kneeAngle;});
+  arms.forEach((a,i)=>{if(i===1){a.shoulder.rotation.z=.05*v;a.upper.rotation.z=-.04*v;a.fore.rotation.z=-.06*v;}else{a.shoulder.rotation.z=-.22*v;a.upper.rotation.z=.52*v;a.fore.rotation.z=-.9*v;}});
   body.rotation.x=0;body.position.y=-v*.42;
  }
  function update(dt,pointer,landed,section,allowIdle=true){
