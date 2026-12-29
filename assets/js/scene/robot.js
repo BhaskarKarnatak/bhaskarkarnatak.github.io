@@ -27,7 +27,7 @@ export function createRobot(T,scene){
  sphere(head,dark,[0,.04,.33],[.34,.1,.08]);
  const visor=sphere(head,core,[0,.08,.405],[.3,.045,.04]);
  for(const s of [-1,1])plate(head,blue,[s*.39,.19,-.04],[.13,.3,.13],[0,0,-s*.4]);
- const arms=[],legs=[],wings=[];
+ const arms=[],legs=[],wings=[],thrusters=[];
  for(const s of [-1,1]){
   // Shoulder -> elbow -> wrist -> palm -> articulated fingers.
   const shoulder=new T.Group();shoulder.position.set(s*.82,3.02,0);body.add(shoulder);joint(shoulder,[0,0,0],.28);
@@ -42,7 +42,7 @@ export function createRobot(T,scene){
   const knee=new T.Group();knee.position.set(0,-.72,0);hip.add(knee);joint(knee,[0,0,0],.18);plate(knee,blue,[0,-.28,0],[.18,.36,.2]);plate(knee,orange,[0,-.12,.19],[.1,.1,.035]);
   const ankle=new T.Group();ankle.position.set(0,-.62,.04);knee.add(ankle);joint(ankle,[0,0,0],.13);
   plate(ankle,dark,[0,-.08,.19],[.24,.13,.4]);for(let c=0;c<3;c++)plate(ankle,white,[(c-1)*.13,-.13,.48],[.06,.12,.16]);
-  const jet=new T.Mesh(new T.CylinderGeometry(.1,.17,.22,16),core);jet.rotation.x=Math.PI/2;jet.position.set(0,-.12,-.12);ankle.add(jet);
+  const jet=new T.Mesh(new T.CylinderGeometry(.1,.17,.22,16),core);jet.rotation.x=Math.PI/2;jet.position.set(0,-.12,-.12);ankle.add(jet);const thruster=new T.PointLight('#55cce4',0,3.8,2);thruster.position.set(0,-.08,-.2);ankle.add(thruster);thrusters.push(thruster);
   legs.push({hip,knee,ankle,foot:ankle});
   // Two swept wing roots with three separate articulated blades each.
   const wing=new T.Group();wing.position.set(s*.62,3.08,-.2);body.add(wing);
@@ -81,5 +81,5 @@ export function createRobot(T,scene){
   arms[1].fore.rotation.z=lerp(arms[1].fore.rotation.z,-palmRaise*.35-(section?.18:0),dt*2.4);
   arms[1].palm.children[1].material.emissiveIntensity=.5+palmRaise*2.5;
  }
- return {root,body,head,arms,legs,wings,visor,poseCrouch,update};
+ return {root,body,head,arms,legs,wings,thrusters,visor,poseCrouch,update};
 }

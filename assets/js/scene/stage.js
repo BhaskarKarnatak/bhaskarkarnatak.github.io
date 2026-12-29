@@ -5,7 +5,7 @@ export function createStage(T,scene){
  envCtx.fillStyle='rgba(255,178,122,.55)';envCtx.fillRect(120,95,180,14);envCtx.fillStyle='rgba(88,196,202,.48)';envCtx.fillRect(690,130,210,18);
  const envTexture=new T.CanvasTexture(envCanvas);envTexture.mapping=T.EquirectangularReflectionMapping;envTexture.colorSpace=T.SRGBColorSpace;scene.environment=envTexture;
  const key=new T.DirectionalLight('#dce8e8',3.1);key.position.set(-7,11,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-12;key.shadow.camera.right=12;key.shadow.camera.top=12;key.shadow.camera.bottom=-12;scene.add(key);
- const rim=new T.PointLight('#4bcbd2',95,23);rim.position.set(0,5,-6);scene.add(rim);const warm=new T.PointLight('#ff9b57',28,12);warm.position.set(0,1,3);scene.add(warm);
+ const rim=new T.PointLight('#4bcbd2',95,23);rim.position.set(0,5,-6);scene.add(rim);const warm=new T.PointLight('#ff9b57',28,12);warm.position.set(0,1,3);scene.add(warm);const overhead=new T.PointLight('#4fcbd2',0,24,2);overhead.position.set(0,10,0);scene.add(overhead);
  const glowCanvas=document.createElement('canvas');glowCanvas.width=512;glowCanvas.height=512;const glowCtx=glowCanvas.getContext('2d');
  const gradient=glowCtx.createRadialGradient(256,220,12,256,256,245);gradient.addColorStop(0,'rgba(25,126,124,.76)');gradient.addColorStop(.28,'rgba(11,70,77,.48)');gradient.addColorStop(.68,'rgba(4,20,27,.12)');gradient.addColorStop(1,'rgba(4,20,27,0)');
  glowCtx.fillStyle=gradient;glowCtx.fillRect(0,0,512,512);const glowTexture=new T.CanvasTexture(glowCanvas);glowTexture.colorSpace=T.SRGBColorSpace;
@@ -41,5 +41,5 @@ export function createStage(T,scene){
  // Forward-facing illuminated chevrons on the landing deck.
  for(let k=-1;k<=1;k++){const a=new T.Mesh(new T.BoxGeometry(.42,.045,.07),orange);a.position.set(k*.62-.13,.13,4.36);a.rotation.y=-.55;deck.add(a);const b=new T.Mesh(new T.BoxGeometry(.42,.045,.07),orange);b.position.set(k*.62+.13,.13,4.36);b.rotation.y=.55;deck.add(b);}
  const strips=positions.map(p=>{const g=new T.Mesh(new T.BoxGeometry(.035,.02,2.5),orange);g.position.set(p[0]*.58,.02,p[2]*.58);g.rotation.y=Math.atan2(p[0],p[2]);scene.add(g);return g;});
- return {deck,lights:[rim,warm],stations,key};
+ return {deck,lights:[rim,warm,overhead],orange,stations,key};
 }
