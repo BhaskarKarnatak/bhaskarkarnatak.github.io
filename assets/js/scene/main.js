@@ -46,7 +46,7 @@ if(host&&canvas){
    if(!reduced&&!freeze&&!done){if(timeline.update(dt))finish();}
    else if(freeze)timeline.seek(freezeAt);
    if(!freeze&&!done&&timeline.time>=6)host.classList.add('stations-revealed');if(!freeze&&!done&&timeline.time>=6.65)host.classList.add('name-revealed');
-   if(!freeze&&!reduced)robot.update(dt,pointer,done,stations.active,true);stations.update();if(!freeze&&!reduced)effects.update(dt,elapsed,done);if(done&&!freeze&&!reduced){camera.position.x+=(pointer.x*.22-camera.position.x)*Math.min(1,dt*.8);camera.position.y+=((innerWidth<600?7.5:6.3)+pointer.y*.12-camera.position.y)*Math.min(1,dt*.8);camera.lookAt(0,2.1,0);}renderer.render(scene,camera);
+   if(!freeze&&!reduced)robot.update(dt,pointer,done,stations.active,true);stations.update(done);if(!freeze&&!reduced)effects.update(dt,elapsed,done);if(done&&!freeze&&!reduced){camera.position.x+=(pointer.x*.22-camera.position.x)*Math.min(1,dt*.8);camera.position.y+=((innerWidth<600?7.5:6.3)+pointer.y*.12-camera.position.y)*Math.min(1,dt*.8);camera.lookAt(0,2.1,0);}renderer.render(scene,camera);
    sampleFrames++;if(sampleFrames>=90){const fps=sampleFrames*1000/Math.max(1,now-sampleStart);sampleFrames=0;sampleStart=now;if(fps<30)slow++;else slow=0;if(slow>=2){if(quality.shadows){quality.shadows=false;renderer.shadowMap.enabled=false;}else if(quality.particles>10){quality.particles=Math.max(10,Math.floor(quality.particles*.65));effects.setCount(quality.particles);}else if(quality.pixelRatio>.75){quality.pixelRatio=Math.max(.75,quality.pixelRatio*.85);renderer.setPixelRatio(quality.pixelRatio);}slow=0;}}
   }
   animate(0);

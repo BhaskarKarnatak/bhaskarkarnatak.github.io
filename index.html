@@ -564,7 +564,7 @@
   function useStaticFallback() {
     var host = document.getElementById('robotScene');
     if (!host) return;
-    host.classList.add('loaded', 'ready', 'fallback', 'stations-revealed', 'name-revealed');
+    host.classList.add('loaded', 'ready', 'fallback', 'name-revealed');
     var canvas = document.getElementById('robotCanvas');
     if (canvas) canvas.hidden = true;
     var loading = document.getElementById('sceneLoading');

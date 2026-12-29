@@ -52,12 +52,12 @@ export function createStations(T,scene,camera,host,stationData){
   let node=hits[0].object,found=-1;while(node&&found<0){found=rayObjects.indexOf(node);node=node.parent;}
   if(found>=0){open(rayNames[found]);return true;}return false;
  }
- function update(){
+ function update(landed){
   stationData.forEach(s=>{
    const selected=active===s,goal=selected?1.18:1,targetY=selected?1.58:1.24;
    s.object.scale.x+=(goal-s.object.scale.x)*.1;s.object.scale.y+=(goal-s.object.scale.y)*.1;s.object.scale.z+=(goal-s.object.scale.z)*.1;
    s.object.position.y+=(targetY-s.object.position.y)*.1;if(selected)s.object.rotation.y+=.006;
-   s.ring.material.emissiveIntensity=selected?2.8:.9;
+   if(selected)s.ring.material.emissiveIntensity=2.8;else if(landed)s.ring.material.emissiveIntensity=2.4;
    s.position.set(s.group.position.x,s.group.position.y+s.object.position.y,s.group.position.z);
   });
   placeLabels();
