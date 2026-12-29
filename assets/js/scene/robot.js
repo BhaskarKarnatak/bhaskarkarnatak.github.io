@@ -46,9 +46,9 @@ export function createRobot(T,scene){
  const clamp=v=>Math.max(0,Math.min(1,v)),lerp=(a,b,k)=>a+(b-a)*Math.min(1,k);
  let idleClock=0,nextMove=9,lastMove=-1,move=-1,moveAge=0;
  function poseCrouch(v){
-  legs.forEach((l,i)=>{const s=i?1:-1;l.hip.rotation.z=s*v*.42;l.knee.rotation.z=-v*.82;l.ankle.rotation.z=v*.4;});
+  const reach=1.34-.42*v,phi=Math.acos(Math.max(-1,Math.min(1,reach/1.34)));legs.forEach(l=>{l.hip.rotation.z=-phi;l.knee.rotation.z=phi*2;l.ankle.rotation.z=-phi;});
   arms.forEach((a,i)=>{const s=i?1:-1;a.shoulder.rotation.z=s*(.12+v*.25);a.upper.rotation.z=-s*v*.65;a.fore.rotation.z=-v*.7;});
-  body.rotation.x=v*.12;body.position.y=-v*.42;
+  body.rotation.x=0;body.position.y=-v*.42;
  }
  function update(dt,pointer,landed,section,allowIdle=true){
   // Do not overwrite the timeline's solved descent, impact, crouch or stand poses.

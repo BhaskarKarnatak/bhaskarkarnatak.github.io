@@ -513,7 +513,7 @@ section[id]{scroll-margin-top:30px;}
 .scene-action:hover{color:var(--amber);border-color:var(--amber)}
 .station-labels{position:absolute;inset:0;z-index:6;pointer-events:none}
 .station-labels button{position:absolute;min-width:112px;min-height:44px;padding:9px 13px;transform:translate(-50%,-50%);pointer-events:auto;border:1px solid rgba(255,178,122,.45);border-radius:8px;background:rgba(4,20,27,.86);color:var(--txt);font:600 12px var(--font-d);letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;transition:opacity .3s,background .3s,border-color .3s}
-.robot-hero.ready .station-labels button{opacity:1}.station-labels button:hover,.station-labels button[aria-pressed=true]{border-color:var(--amber);color:var(--amber);background:rgba(18,37,42,.96)}
+.station-labels button:hover,.station-labels button[aria-pressed=true]{border-color:var(--amber);color:var(--amber);background:rgba(18,37,42,.96)}
 .station-labels button:focus-visible{outline:3px solid var(--amber);outline-offset:4px}
 .section-panel{position:absolute;z-index:7;right:clamp(20px,4vw,58px);top:clamp(28px,6vh,70px);width:min(390px,34vw);max-height:calc(100% - 130px);overflow:auto;padding:26px 25px 24px;background:rgba(4,20,27,.92);border:1px solid rgba(255,178,122,.5);border-radius:16px;color:var(--txt-2);backdrop-filter:blur(18px);box-shadow:0 22px 70px rgba(0,0,0,.42)}
 .section-panel[hidden]{display:none}.section-panel h2{font:600 1.5rem/1.1 var(--font-d);color:var(--amber);margin:0 36px 18px 0}
@@ -536,3 +536,8 @@ section[id]{scroll-margin-top:30px;}
 @media print{.robot-hero{height:auto;min-height:0;padding:20px 0;background:#fff}.robot-scene{position:relative;min-height:0;background:none}
 #robotCanvas,.scene-vignette,.robot-actions,.station-labels,.section-panel,.scene-loading{display:none!important}
 .robot-copy{position:relative;inset:auto;width:100%;color:#000}.robot-copy .name{font-size:26pt;color:#000}}
+
+/* Sequence reveal: stations first, identity copy just after. */
+.robot-scene.stations-revealed .station-labels button{opacity:1}
+.robot-scene.loaded:not(.fallback):not(.name-revealed) .robot-copy{opacity:0;transform:translateY(10px)}
+.robot-scene.name-revealed .robot-copy{opacity:1;transform:none;transition:opacity .55s ease,transform .55s ease}

@@ -19,7 +19,7 @@ export function createStage(T,scene){
  const add=(g,geo,m,x,y,z)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;g.add(o);return o;};
  positions.forEach((p,i)=>{const g=new T.Group();g.position.set(...p);scene.add(g);
   add(g,new T.CylinderGeometry(.82,.92,.42,6),metal,0,.22,0);add(g,new T.CylinderGeometry(.73,.78,.12,6),lightMetal,0,.49,0);
-  const ring=add(g,new T.TorusGeometry(.61,.034,8,48),orange,0,.58,0);ring.rotation.x=Math.PI/2;
+  const ringMaterial=orange.clone();ringMaterial.emissiveIntensity=.12;const ring=add(g,new T.TorusGeometry(.61,.034,8,48),ringMaterial,0,.58,0);ring.rotation.x=Math.PI/2;
   const obj=new T.Group();obj.position.y=1.24;g.add(obj);
   if(i===0){add(obj,new T.CylinderGeometry(.48,.48,.16,6),lightMetal,0,0,0);add(obj,new T.CylinderGeometry(.3,.3,.08,6),orange,0,.13,0);add(obj,new T.CylinderGeometry(.18,.18,.035,6),blue,0,.19,0);}
   else if(i===1){add(obj,new T.BoxGeometry(.68,.48,.48),lightMetal,0,.18,0);const roof=add(obj,new T.ConeGeometry(.55,.38,4),orange,0,.61,0);roof.rotation.y=Math.PI/4;}
