@@ -29,7 +29,8 @@ if(host&&canvas){
   window.addEventListener('scroll',()=>{if(!done)skip();},{passive:true,once:true});
   window.addEventListener('pointerdown',e=>{if(!done&&!e.target.closest('.robot-actions'))skip();},{passive:true});
   host.addEventListener('pointermove',e=>{if(e.target.closest('.robot-copy,.robot-actions,.station-labels,.section-panel'))return;const r=host.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));raycaster.setFromCamera(pointer,camera);stations.hitTest(raycaster);});
-  host.addEventListener('pointerdown',e=>{if(e.target===canvas){const r=host.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));raycaster.setFromCamera(pointer,camera);}});\n  host.addEventListener('click',e=>{if(e.target===canvas&&!stations.hitTest(raycaster))stations.close();});
+  host.addEventListener('pointerdown',e=>{if(e.target===canvas){const r=host.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));raycaster.setFromCamera(pointer,camera);}});
+  host.addEventListener('click',e=>{if(e.target===canvas&&!stations.hitTest(raycaster))stations.close();});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();rendering=false;fallback();});
   window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{rendering=heroVisible&&!document.hidden;});
   const observer=new IntersectionObserver(es=>{heroVisible=es[0].isIntersecting;rendering=heroVisible&&!document.hidden;});observer.observe(host);
