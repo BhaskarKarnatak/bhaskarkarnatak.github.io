@@ -21,7 +21,9 @@ export function createRobot(T,scene){
  for(let rib=0;rib<4;rib++)plate(body,blue,[0,1.86+rib*.085,.31],[.34,.025,.08]);
  const chest=new T.Mesh(new T.LatheGeometry([new T.Vector2(0,0),new T.Vector2(.23,.08),new T.Vector2(.31,.23),new T.Vector2(.25,.48),new T.Vector2(.12,.65),new T.Vector2(0,.7)],24),core);
  chest.position.set(0,2.37,.4);body.add(chest);
- for(let k=0;k<5;k++){const vent=new T.Mesh(new T.BoxGeometry(.16,.035,.045),orange);vent.position.set((k-2)*.17,2.26,.435);vent.rotation.z=-.12;body.add(vent);}
+ const ventGeometry=new T.BoxGeometry(.16,.035,.045),chestVents=new T.InstancedMesh(ventGeometry,orange,5),ventTransform=new T.Object3D();
+ for(let k=0;k<5;k++){ventTransform.position.set((k-2)*.17,2.26,.435);ventTransform.rotation.set(0,0,-.12);ventTransform.updateMatrix();chestVents.setMatrixAt(k,ventTransform.matrix);}
+ chestVents.instanceMatrix.needsUpdate=true;chestVents.computeBoundingSphere();body.add(chestVents);
  const head=new T.Group();head.position.set(0,3.48,0);body.add(head);joint(body,[0,3.33,0],.18);
  sphere(head,white,[0,.08,0],[.43,.4,.38]);
  sphere(head,dark,[0,.04,.33],[.34,.1,.08]);
