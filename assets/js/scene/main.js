@@ -44,7 +44,7 @@ if(host&&canvas){
   function animate(now){requestAnimationFrame(animate);if(!rendering)return;const dt=Math.min((now-(last||now))/1000,.04);last=now;elapsed+=dt;
    if(!reduced&&!freeze&&!done){if(timeline.update(dt))finish();}
    else if(freeze)timeline.seek(freezeAt);
-   robot.update(dt,pointer,done,stations.active);stations.update();effects.update(dt,elapsed,done);renderer.render(scene,camera);
+   robot.update(dt,pointer,done,stations.active,!reduced&&!freeze);stations.update();effects.update(dt,elapsed,done);renderer.render(scene,camera);
    frames++;if(frames%90===0){const fps=90/(Math.max(.001,dt)*90);if(fps<29)slow++;else slow=0;if(slow>=2){if(quality.shadows){quality.shadows=false;renderer.shadowMap.enabled=false;}else if(quality.particles>10){quality.particles=Math.max(10,Math.floor(quality.particles*.65));effects.setCount(quality.particles);}else if(quality.pixelRatio>.75){quality.pixelRatio=Math.max(.75,quality.pixelRatio*.85);renderer.setPixelRatio(quality.pixelRatio);}slow=0;}}
   }
   animate(0);

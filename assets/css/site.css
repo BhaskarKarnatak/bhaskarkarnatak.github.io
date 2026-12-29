@@ -536,10 +536,3 @@ section[id]{scroll-margin-top:30px;}
 @media print{.robot-hero{height:auto;min-height:0;padding:20px 0;background:#fff}.robot-scene{position:relative;min-height:0;background:none}
 #robotCanvas,.scene-vignette,.robot-actions,.station-labels,.section-panel,.scene-loading{display:none!important}
 .robot-copy{position:relative;inset:auto;width:100%;color:#000}.robot-copy .name{font-size:26pt;color:#000}}
-
-.scene-fallback-static,.scene-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
-.robot-scene.loaded .scene-fallback-static{display:none}
-@media(max-width:600px){.robot-copy .name{max-width:100%}}
-@media(prefers-reduced-motion:reduce){.robot-scene:not(.loaded) .station-labels button{opacity:1}}
-
-.robot-scene.fallback .scene-fallback-static{display:block}
