@@ -7,7 +7,7 @@ import { createEffects } from './effects.js';
 
 const host=document.getElementById('robotScene'),canvas=document.getElementById('robotCanvas');
 if(host&&canvas){
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;const touch=matchMedia('(pointer: coarse)').matches;const hint=document.getElementById('robotHint');if(touch&&hint)hint.textContent='Tap an object to open that section.';
  let renderer;
  function fallback(){canvas.hidden=true;host.classList.add('loaded','ready','fallback');document.getElementById('sceneLoading')?.remove();document.getElementById('skipRobotIntro')?.remove();document.getElementById('replayRobotIntro')?.remove();}
  try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});}catch(e){fallback();}
@@ -21,15 +21,15 @@ if(host&&canvas){
   const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster();let last=0,elapsed=0,done=reduced,rendering=true,frames=0,slow=0;
   const params=new URLSearchParams(location.search),freeze=params.has('t')&&Number.isFinite(Number(params.get('t'))),freezeAt=Math.max(0,Math.min(7,Number(params.get('t'))||0));
   const resize=()=>{const w=host.clientWidth,h=host.clientHeight;const phone=w<600;camera.aspect=w/Math.max(1,h);camera.fov=phone?42:34;camera.position.z=phone?23:17.4;camera.position.y=phone?7.5:6.3;camera.lookAt(0,2.1,0);camera.updateProjectionMatrix();renderer.setPixelRatio(quality.pixelRatio);renderer.setSize(w,h,false);stations.layout();};
-  function finish(){done=true;host.classList.add('ready');document.getElementById('skipRobotIntro').hidden=true;document.getElementById('replayRobotIntro').hidden=false;try{sessionStorage.setItem('robotIntroPlayed','1');}catch(e){}}
+  function finish(){done=true;host.classList.add('ready');document.getElementById('skipRobotIntro').hidden=true;document.getElementById('replayRobotIntro').hidden=!!reduced;try{sessionStorage.setItem('robotIntroPlayed','1');}catch(e){}}
   function skip(){timeline.skip();finish();}
   document.getElementById('skipRobotIntro')?.addEventListener('click',skip);
   document.getElementById('replayRobotIntro')?.addEventListener('click',()=>{played=false;done=false;timeline.replay();host.classList.remove('ready');document.getElementById('skipRobotIntro').hidden=false;document.getElementById('replayRobotIntro').hidden=true;});
   window.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!done)skip();else stations.close();}});
   window.addEventListener('scroll',()=>{if(!done)skip();},{passive:true,once:true});
   window.addEventListener('pointerdown',e=>{if(!done&&!e.target.closest('.robot-actions'))skip();},{passive:true});
-  host.addEventListener('pointermove',e=>{if(e.target.closest('.section-panel'))return;const r=host.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));raycaster.setFromCamera(pointer,camera);stations.hitTest(raycaster);});
-  host.addEventListener('click',e=>{if(e.target===canvas&&!stations.hitTest(raycaster))stations.close();});
+  host.addEventListener('pointermove',e=>{if(e.target.closest('.robot-copy,.robot-actions,.station-labels,.section-panel'))return;const r=host.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));raycaster.setFromCamera(pointer,camera);stations.hitTest(raycaster);});
+  host.addEventListener('pointerdown',e=>{if(e.target===canvas){const r=host.getBoundingClientRect();pointer.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height*2-1));raycaster.setFromCamera(pointer,camera);}});\n  host.addEventListener('click',e=>{if(e.target===canvas&&!stations.hitTest(raycaster))stations.close();});
   canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();fallback();});
   window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{rendering=!document.hidden;});
   const observer=new IntersectionObserver(es=>{rendering=es[0].isIntersecting&&!document.hidden;});observer.observe(host);

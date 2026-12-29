@@ -66,7 +66,7 @@ export function createRobot(T,scene){
   head.rotation.y=lerp(head.rotation.y,pointer.x*.16+scan*Math.sin(t*5)*.55+sectionYaw*.8,dt*3);
   head.rotation.x=lerp(head.rotation.x,-pointer.y*.1-(section?.08:0),dt*2.5);
   body.position.y=lerp(body.position.y,Math.sin(t*1.55)*.025+hover*.5,dt*2);
-  root.position.y=lerp(root.position.y,hover*.28,dt*2);
+  root.position.y=lerp(root.position.y,.2+hover*.28,dt*2);
   wings.forEach((w,i)=>{const sign=i?1:-1;w.rotation.z=lerp(w.rotation.z,sign*(.06+wingFlare*.64+Math.sin(t*1.1+i)*.018),dt*3);});
   arms[1].shoulder.rotation.z=lerp(arms[1].shoulder.rotation.z,-palmRaise*.95-(section?.42:0),dt*2.4);
   arms[1].fore.rotation.z=lerp(arms[1].fore.rotation.z,-palmRaise*.35-(section?.18:0),dt*2.4);
