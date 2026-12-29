@@ -9,14 +9,14 @@ const host=document.getElementById('robotScene'),canvas=document.getElementById(
 if(host&&canvas){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
  let renderer;
- function fallback(){canvas.hidden=true;host.classList.add('loaded','ready');document.getElementById('sceneLoading')?.remove();document.getElementById('skipRobotIntro')?.remove();document.getElementById('replayRobotIntro')?.remove();}
+ function fallback(){canvas.hidden=true;host.classList.add('loaded','ready','fallback');document.getElementById('sceneLoading')?.remove();document.getElementById('skipRobotIntro')?.remove();document.getElementById('replayRobotIntro')?.remove();}
  try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false,powerPreference:'high-performance'});}catch(e){fallback();}
  if(renderer){
   renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.88;renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
   let quality={shadows:true,particles:44,pixelRatio:Math.min(devicePixelRatio||1,innerWidth<700?1.5:2)};
   const scene=new THREE.Scene();scene.background=new THREE.Color('#04141b');scene.fog=new THREE.FogExp2('#04141b',.025);
   const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,6.3,17.4);camera.lookAt(0,2.1,0);
-  const stage=createStage(THREE,scene),robot=createRobot(THREE,scene),stations=createStations(THREE,scene,camera,host,stage.stations),effects=createEffects(THREE,scene,stage.deck);
+  const stage=createStage(THREE,scene),robot=createRobot(THREE,scene),stations=createStations(THREE,scene,camera,host,stage.stations),effects=createEffects(THREE,scene,stage.deck,camera);
   const timeline=createTimeline({robot,stage,effects,reduced});
   const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster();let last=0,elapsed=0,done=reduced,rendering=true,frames=0,slow=0;
   const params=new URLSearchParams(location.search),freeze=params.has('t')&&Number.isFinite(Number(params.get('t'))),freezeAt=Math.max(0,Math.min(7,Number(params.get('t'))||0));

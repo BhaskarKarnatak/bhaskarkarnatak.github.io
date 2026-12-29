@@ -27,7 +27,7 @@ export function createStage(T,scene){
   else if(i===3){[.26,.42,.58].forEach((r,k)=>{const rr=add(obj,new T.TorusGeometry(r,.035,8,48),k===1?orange:lightMetal,0,.12+k*.09,0);rr.rotation.x=Math.PI/2;});add(obj,new T.SphereGeometry(.12,16,12),orange,0,.45,0);}
   else if(i===4){[.12,.23,.34].forEach((y,k)=>add(obj,new T.CylinderGeometry(.42-k*.06,.42-k*.06,.13,32),k===1?blue:lightMetal,0,y,0));add(obj,new T.SphereGeometry(.16,18,14),orange,0,.52,0);}
   else {const mast=add(obj,new T.CylinderGeometry(.035,.06,.8,12),lightMetal,0,.38,0);mast.rotation.z=-.25;const dish=add(obj,new T.SphereGeometry(.36,24,16,0,Math.PI*2,0,Math.PI*.55),lightMetal,0,.85,.08);dish.rotation.x=Math.PI*.82;dish.rotation.z=-.45;add(obj,new T.TorusGeometry(.35,.025,8,32),orange,0,.85,.08).rotation.x=Math.PI*.82;}
-  stations.push({name:names[i],group:g,object:obj,position:new T.Vector3(p[0],p[1]+1.24,p[2]),basePosition:new T.Vector3(p[0],0,p[2]),ring});
+  stations.push({name:names[i],group:g,object:obj,position:new T.Vector3(p[0],p[1]+1.24,p[2]),ring});
  });
  const strips=positions.map(p=>{const g=new T.Mesh(new T.BoxGeometry(.035,.02,2.5),orange);g.position.set(p[0]*.58,.02,p[2]*.58);g.rotation.y=Math.atan2(p[0],p[2]);scene.add(g);return g;});
  return {deck,lights:[rim,warm],stations,key};
