@@ -6,13 +6,19 @@ export function createRobot(T,scene){
  const orange=new T.MeshStandardMaterial({color:'#ff995e',metalness:.52,roughness:.27,emissive:'#a9421c',emissiveIntensity:.65});
  const core=new T.MeshStandardMaterial({color:'#55c9df',metalness:.32,roughness:.2,emissive:'#21a9cb',emissiveIntensity:2});
  const sphere=(parent,material,pos,scale,rotation)=>{const m=new T.Mesh(new T.SphereGeometry(1,28,20),material);m.position.set(...pos);m.scale.set(...scale);if(rotation)m.rotation.set(...rotation);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;};
- const plate=(parent,material,pos,scale)=>sphere(parent,material,pos,scale);
+ const armourShape=new T.Shape();
+ armourShape.moveTo(-.78,-.72);armourShape.quadraticCurveTo(-.96,-.75,-1,-.48);armourShape.lineTo(-.86,.56);
+ armourShape.quadraticCurveTo(-.82,.9,-.5,1);armourShape.lineTo(.5,1);armourShape.quadraticCurveTo(.82,.9,.86,.56);
+ armourShape.lineTo(1,-.48);armourShape.quadraticCurveTo(.96,-.75,.78,-.72);armourShape.quadraticCurveTo(0,-.98,-.78,-.72);
+ const armourGeometry=new T.ExtrudeGeometry(armourShape,{depth:.62,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.075,bevelThickness:.065,curveSegments:10});armourGeometry.computeVertexNormals();
+ const plate=(parent,material,pos,scale,rotation)=>{const m=new T.Mesh(armourGeometry,material);m.position.set(...pos);m.scale.set(...scale);if(rotation)m.rotation.set(...rotation);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m;};
  const joint=(parent,pos,r=.2)=>sphere(parent,dark,pos,[r,r,r]);
  const body=new T.Group();root.add(body);
  // Core torso, sculpted chest shell and reactor.
  sphere(body,blue,[0,2.55,0],[.66,.66,.4]);
- sphere(body,white,[0,2.86,.02],[.82,.48,.46]);
- sphere(body,dark,[0,2.02,.02],[.42,.28,.34]);
+ plate(body,white,[0,2.86,.02],[.82,.48,.46]);
+ plate(body,dark,[0,2.02,.02],[.42,.28,.34]);
+ for(let rib=0;rib<4;rib++)plate(body,blue,[0,1.86+rib*.085,.31],[.34,.025,.08]);
  const chest=new T.Mesh(new T.LatheGeometry([new T.Vector2(0,0),new T.Vector2(.23,.08),new T.Vector2(.31,.23),new T.Vector2(.25,.48),new T.Vector2(.12,.65),new T.Vector2(0,.7)],24),core);
  chest.position.set(0,2.37,.4);body.add(chest);
  for(let k=0;k<5;k++){const vent=new T.Mesh(new T.BoxGeometry(.16,.035,.045),orange);vent.position.set((k-2)*.17,2.26,.435);vent.rotation.z=-.12;body.add(vent);}

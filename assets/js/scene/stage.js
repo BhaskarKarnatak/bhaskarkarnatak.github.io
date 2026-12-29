@@ -1,5 +1,9 @@
 export function createStage(T,scene){
  const hemi=new T.HemisphereLight('#d5e4e6','#06161e',1.55);scene.add(hemi);
+ const envCanvas=document.createElement('canvas');envCanvas.width=1024;envCanvas.height=512;const envCtx=envCanvas.getContext('2d');envCtx.fillStyle='#07151d';envCtx.fillRect(0,0,1024,512);
+ const envBand=envCtx.createLinearGradient(0,0,0,512);envBand.addColorStop(0,'#24454e');envBand.addColorStop(.24,'#0e252e');envBand.addColorStop(.5,'#879696');envBand.addColorStop(.56,'#142e37');envBand.addColorStop(1,'#06131a');envCtx.fillStyle=envBand;envCtx.fillRect(0,0,1024,512);
+ envCtx.fillStyle='rgba(255,178,122,.55)';envCtx.fillRect(120,95,180,14);envCtx.fillStyle='rgba(88,196,202,.48)';envCtx.fillRect(690,130,210,18);
+ const envTexture=new T.CanvasTexture(envCanvas);envTexture.mapping=T.EquirectangularReflectionMapping;envTexture.colorSpace=T.SRGBColorSpace;scene.environment=envTexture;
  const key=new T.DirectionalLight('#dce8e8',3.1);key.position.set(-7,11,8);key.castShadow=true;key.shadow.mapSize.set(1024,1024);key.shadow.camera.left=-12;key.shadow.camera.right=12;key.shadow.camera.top=12;key.shadow.camera.bottom=-12;scene.add(key);
  const rim=new T.PointLight('#4bcbd2',95,23);rim.position.set(0,5,-6);scene.add(rim);const warm=new T.PointLight('#ff9b57',28,12);warm.position.set(0,1,3);scene.add(warm);
  const glowCanvas=document.createElement('canvas');glowCanvas.width=512;glowCanvas.height=512;const glowCtx=glowCanvas.getContext('2d');
@@ -7,7 +11,7 @@ export function createStage(T,scene){
  glowCtx.fillStyle=gradient;glowCtx.fillRect(0,0,512,512);const glowTexture=new T.CanvasTexture(glowCanvas);glowTexture.colorSpace=T.SRGBColorSpace;
  const backdrop=new T.Mesh(new T.PlaneGeometry(31,21),new T.MeshBasicMaterial({map:glowTexture,transparent:true,depthWrite:false,toneMapped:false}));
  backdrop.position.set(0,5.2,-10);scene.add(backdrop);
- const floor=new T.Mesh(new T.PlaneGeometry(200,200),new T.MeshStandardMaterial({color:'#071a21',metalness:.5,roughness:.36}));floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=true;scene.add(floor);
+ const floor=new T.Mesh(new T.PlaneGeometry(200,200),new T.MeshStandardMaterial({color:'#071a21',metalness:.5,roughness:.36}));floor.rotation.x=-Math.PI/2;floor.position.y=-.12;floor.receiveShadow=true;scene.add(floor);const grid=new T.GridHelper(100,100,'#16424a','#0d3038');grid.position.y=-.105;grid.material.transparent=true;grid.material.opacity=.14;grid.material.depthWrite=false;scene.add(grid);
  const metal=new T.MeshStandardMaterial({color:'#162e37',metalness:.85,roughness:.3}),lightMetal=new T.MeshStandardMaterial({color:'#d8e3e3',metalness:.76,roughness:.24}),blue=new T.MeshStandardMaterial({color:'#174d69',metalness:.72,roughness:.27}),orange=new T.MeshStandardMaterial({color:'#ff9d62',emissive:'#ff783e',emissiveIntensity:1.9,metalness:.35,roughness:.25});
  const deck=new T.Group();scene.add(deck);
  function hex(r,y,h,mat){const m=new T.Mesh(new T.CylinderGeometry(r,r,h,6),mat);m.rotation.y=Math.PI/6;m.position.y=y;m.castShadow=true;m.receiveShadow=true;deck.add(m);return m;}
