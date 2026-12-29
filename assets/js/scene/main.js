@@ -20,7 +20,7 @@ if(host&&canvas){
   const timeline=createTimeline({robot,stage,effects,reduced});
   const pointer=new THREE.Vector2(),raycaster=new THREE.Raycaster();let last=0,elapsed=0,done=reduced,rendering=true,sampleFrames=0,sampleStart=performance.now(),slow=0;
   const params=new URLSearchParams(location.search),freeze=params.has('t')&&Number.isFinite(Number(params.get('t'))),freezeAt=Math.max(0,Math.min(7,Number(params.get('t'))||0));
-  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;const phone=w<600;camera.aspect=w/Math.max(1,h);camera.fov=phone?42:34;camera.position.z=phone?23:17.4;camera.position.y=phone?7.5:6.3;camera.lookAt(0,2.1,0);camera.updateProjectionMatrix();renderer.setPixelRatio(quality.pixelRatio);renderer.setSize(w,h,false);stations.layout();};
+  const resize=()=>{const w=host.clientWidth,h=host.clientHeight;const phone=w<600;camera.aspect=w/Math.max(1,h);camera.fov=phone?48:34;camera.position.z=phone?23:17.4;camera.position.y=phone?7.5:6.3;camera.lookAt(0,2.1,0);camera.updateProjectionMatrix();renderer.setPixelRatio(quality.pixelRatio);renderer.setSize(w,h,false);stations.layout();};
   function finish(){done=true;host.classList.add('ready','stations-revealed','name-revealed');document.getElementById('skipRobotIntro').hidden=true;document.getElementById('replayRobotIntro').hidden=!!reduced;try{sessionStorage.setItem('robotIntroPlayed','1');}catch(e){}}
   function skip(){timeline.skip();finish();}
   document.getElementById('skipRobotIntro')?.addEventListener('click',skip);
